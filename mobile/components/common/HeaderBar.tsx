@@ -1,15 +1,3 @@
-/**
- * ============================================================================
- * [PRESENTATION & NAVIGATION COMPONENT - THANH HEADER ĐIỀU HƯỚNG ĐẦU TRANG]
- * Thành phần Header chuẩn hiển thị ở đầu các màn hình trong ứng dụng:
- *  - Bên trái: Nút quay lại (nếu showBack=true) hoặc Logo chữ thập y tế ✚.
- *  - Ở giữa: Tiêu đề trang (title) và mô tả phụ (subtitle) chữ to, rõ nét.
- *  - Bên phải:
- *      + Nút "Aa": Bật modal cho phép người lớn tuổi đổi nhanh cỡ chữ (100% - 130% - 145%).
- *      + Avatar người dùng: Bấm nhanh để chuyển đến trang Hồ sơ cá nhân.
- * ============================================================================
- */
-
 import React, { useState } from 'react';
 import { View, TouchableOpacity, StyleSheet, Modal } from 'react-native';
 import { AppText as Text } from './AppText';
@@ -20,31 +8,25 @@ import { useAuth } from '../../contexts/AuthContext';
 import { usePreferences } from '../../contexts/PreferencesContext';
 
 interface HeaderBarProps {
-  title: string;          // Tiêu đề chính của màn hình
-  showBack?: boolean;     // Có hiển thị nút quay lại (Back) hay không
-  subtitle?: string;      // Phụ đề mô tả ngắn bên dưới tiêu đề
+  title: string;
+  showBack?: boolean;
+  subtitle?: string;
 }
 
 export const HeaderBar: React.FC<HeaderBarProps> = ({ title, showBack = false, subtitle }) => {
   const router = useRouter();
-  // 1. Kết nối State Management xác thực để kiểm tra tài khoản
   const { user } = useAuth();
-  // 2. Kết nối State Management trợ năng để đọc và thay đổi cỡ chữ
   const { fontScale, setFontScale } = usePreferences();
-  // 3. State cục bộ điều khiển đóng/mở cửa sổ (Modal) đổi cỡ chữ nhanh
   const [showFontModal, setShowFontModal] = useState<boolean>(false);
 
   return (
     <View style={styles.header}>
-      {/* KHỐI BÊN TRÁI: Nút Back hoặc Logo + Tiêu đề */}
       <View style={[styles.left, showBack && { paddingRight: 0 }]}>
         {showBack ? (
-          // Nút bấm quay lại trang trước
           <TouchableOpacity onPress={() => router.back()} style={styles.backBtn} activeOpacity={0.7}>
             <ArrowLeft size={22} color={Colors.primaryDark} />
           </TouchableOpacity>
         ) : (
-          // Icon chữ thập y tế đại diện cho thương hiệu MediRead
           <View style={styles.brandIcon}>
             <Text style={styles.brandCross}>✚</Text>
           </View>
@@ -61,9 +43,8 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({ title, showBack = false, s
         </View>
       </View>
 
-      {/* KHỐI BÊN PHẢI: Nút chỉnh cỡ chữ 'Aa' và Nút Trang Cá Nhân */}
+      {/* Right Controls: Font scale quick switcher & Profile */}
       <View style={styles.rightControls}>
-        {/* Nút 'Aa' mở hộp thoại chỉnh cỡ chữ nhanh */}
         <TouchableOpacity
           onPress={() => setShowFontModal(true)}
           style={styles.fontBtn}
@@ -73,7 +54,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({ title, showBack = false, s
           <Text style={styles.fontBtnText} fixedSize allowFontScaling={false}>Aa</Text>
         </TouchableOpacity>
 
-        {/* Nút Avatar: Chỉ hiển thị trên các màn hình chính (khi không có nút Back) */}
+        {/* Only show profile avatar on main screens (not detail/back screens) */}
         {user && !showBack && (
           <TouchableOpacity
             onPress={() => router.push('/(tabs)/profile' as any)}
