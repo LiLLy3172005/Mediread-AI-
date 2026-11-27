@@ -1,41 +1,53 @@
+/**
+ * ============================================================================
+ * [UI/UX DESIGN - HỆ THỐNG MÀU SẮC]
+ * Định nghĩa bảng màu chủ đạo cho toàn bộ ứng dụng MediRead AI.
+ * Thiết kế theo chuẩn y tế, độ tương phản cao, dịu mắt và dễ đọc cho người lớn tuổi.
+ * ============================================================================
+ */
 export const Colors = {
-  // Brand Medical Teal (Figma primary)
-  primary: '#0B6B73',
-  primaryDark: '#073F46',
-  primaryLight: '#DDEEEB',
-  primaryPale: '#F2F8F7',
-  accent: '#159B91',
+  // --- 1. Nhóm màu thương hiệu Y tế (Medical Teal) ---
+  primary: '#0B6B73',        // Màu xanh ngọc y tế chủ đạo (dùng cho nút bấm, viền nổi bật)
+  primaryDark: '#073F46',    // Màu xanh đậm (dùng cho tiêu đề lớn, thanh điều hướng)
+  primaryLight: '#DDEEEB',   // Màu xanh nhạt (dùng làm nền cho badge, icon box)
+  primaryPale: '#F2F8F7',    // Màu nền phụ siêu nhạt (tạo cảm giác dịu mắt)
+  accent: '#159B91',         // Màu xanh ngọc sáng (tạo điểm nhấn khi tương tác)
 
-  // Canvas & Surfaces
-  background: '#F8FAFA',
-  card: '#FFFFFF',
-  surface: '#F4F8F7',
-  border: '#DDEEEB',
-  line: '#E4EAE8',
+  // --- 2. Nhóm màu nền & Bề mặt (Canvas & Surfaces) ---
+  background: '#F8FAFA',     // Màu nền toàn màn hình (trắng ngà chống chói mắt)
+  card: '#FFFFFF',           // Màu nền thẻ nội dung (trắng tinh giúp nổi bật chữ)
+  surface: '#F4F8F7',        // Màu nền khối nội dung phụ
+  border: '#DDEEEB',         // Màu đường viền khung thẻ (nhẹ nhàng, không gây rối mắt)
+  line: '#E4EAE8',           // Màu đường kẻ phân cách
 
-  // Typography
-  textMain: '#14283A',
-  textMuted: '#5B6B77',
-  textSubtle: '#8C9A9E',
-  white: '#FFFFFF',
+  // --- 3. Nhóm màu chữ (Typography) ---
+  textMain: '#14283A',       // Chữ chính (xanh đen đậm, tương phản cao đạt chuẩn WCAG AAA)
+  textMuted: '#5B6B77',      // Chữ phụ (mô tả, ngày giờ, thông tin bổ sung)
+  textSubtle: '#8C9A9E',     // Chữ gợi ý mờ (placeholder, ghi chú nhỏ)
+  white: '#FFFFFF',          // Màu trắng thuần
 
-  // Status & Clinical Flags
-  highBg: '#FEE2E2',
-  highText: '#DC2626',
+  // --- 4. Nhóm màu cờ lâm sàng (Clinical Flags - Kết quả xét nghiệm) ---
+  // Cờ báo chỉ số CAO (Cảnh báo màu đỏ)
+  highBg: '#FEE2E2',         // Nền đỏ nhạt
+  highText: '#DC2626',       // Chữ đỏ đậm cảnh báo
   highBorder: 'rgba(220, 38, 38, 0.3)',
 
-  lowBg: '#EFF6FF',
-  lowText: '#1D4ED8',
+  // Cờ báo chỉ số THẤP (Màu xanh dương)
+  lowBg: '#EFF6FF',          // Nền xanh dương nhạt
+  lowText: '#1D4ED8',        // Chữ xanh dương đậm
   lowBorder: 'rgba(29, 78, 216, 0.3)',
 
-  normalBg: '#DCFCE7',
-  normalText: '#15803D',
+  // Cờ báo chỉ số BÌNH THƯỜNG (Màu xanh lá)
+  normalBg: '#DCFCE7',       // Nền xanh lá nhạt
+  normalText: '#15803D',     // Chữ xanh lá an toàn
   normalBorder: 'rgba(21, 128, 61, 0.2)',
 
-  warningBg: '#FDF1DC',
-  warningText: '#C2410C',
+  // Cờ cảnh báo lưu ý / Tương tác thuốc (Màu cam)
+  warningBg: '#FDF1DC',      // Nền cam nhạt
+  warningText: '#C2410C',    // Chữ cam cảnh báo
   warningBorder: 'rgba(194, 65, 12, 0.3)',
 
-  unknownBg: '#F3F4F6',
-  unknownText: '#4B5563',
+  // Cờ trạng thái chưa xác định
+  unknownBg: '#F3F4F6',      // Nền xám nhạt
+  unknownText: '#4B5563',    // Chữ xám
 };
